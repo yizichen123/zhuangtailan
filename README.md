@@ -12,14 +12,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.2/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.2/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.3/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.3/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.2'` 为新版本号（如 `v7.7.3`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.3'` 为新版本号（如 `v7.7.4`）即可。
 
 ## 版本历史
 
+- `v7.7.3`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.2》）：一界一色语义 Token ＋ 10 Tab 全模块清透实底大扫除。稳压 JS 动态注入的 Style #3（天下风闻 `.tw-*`）、Style #4（名望 `.kdn-reputation`）、Style #5/#6（门阀产业 `#render-assets`/`.ec-*`）与 42 处内联硬编码色，彻底根治非现代浅色下的黑死块按钮、浅底白/黄隐身字与脏灰半透底板，补齐个人档案/任务/名录/朝野名望/调教室/弹窗全部高对比实底，`modern` 保持 100% 原样。
 - `v7.7.2`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.1》）：① 对全部 12 个非现代世界观（亮/暗双色温）完成护眼舒适色彩精调（消除赛博/复古荧光刺眼、无限流纯黑纯白眩光、四套暖纸撞色泥黄与浅色重黑阴影）；② 补齐全部完整版专属模块（10 格横滑导航、境界页与弹窗、界线与反感、双龄胶囊、名器与体质、姿势库抽屉、调教室、系统商城折叠目录、财富风险条与底部切皮条）在 12 非现代世界观亮/暗色温下的全量适配；`modern` 保持 4.0 杂志/暗金 100% 原样。
 - `v7.7.1`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.0》）：修复 `applyHudTheme` 独立函数兼容性（把非现代阶段对 `#shn-theme-40-style` 的禁用收口至 `shnApplyWorldviewStageDom`，确保现代皮肤 0ms 亮暗切换不受外部辅助函数作用域影响），完整保留 `v7.7.0` 全特性。
 - `v7.7.0`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.0》）：全量移植 `V1.4.0` 12 大非现代世界观高定皮肤 × 亮/暗双色温自适应（`401 KB` 主题 CSS ＋ 10 Tab 随世界观动态换名 ＋ 财富卡当地货币双显 `#s-cash-conv`），现代都市（`modern`）100% 保持原版 4.0 杂志浅色 ↔ 经典暗金，且点击太阳/月亮按钮全端同步切换日夜色温；完整保留 `v1.1~v7.6.0` 全部手改与修复。
