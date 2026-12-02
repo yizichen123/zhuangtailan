@@ -12,14 +12,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.5.5/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.5.5/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.6.0/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.6.0/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.5.5'` 为新版本号（如 `v7.5.6`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.6.0'` 为新版本号（如 `v7.6.1`）即可。
 
 ## 版本历史
 
+- `v7.6.0`（对应角色卡《都市神豪之我爱装逼·完整版 V7.6.0》）：财富概览卡片按需新增 `#wealth-risk-bar`（仅在出现 `/user/系统负债 > 0` 或启用概率返现赌池且触发红颜赐福/0x止损盾时条件展示，普通经典模式 100% 保持原貌；完整保留 `v1.1~v7.5.5` 全部手改与修复）。
 - `v7.5.5`（对应角色卡《都市神豪之我爱装逼·完整版 V7.5.5》）：新增 `shnFormatRoleDisplayName` / `shnRoleNameHtml` 角色名格式化展示，外国角色在状态栏（在场人物卡＋后宫关系档案）中统一按 `国家语言(中文)` 规范展示（自动兼容全角括号、反写 `中文(国家语言)` 顺序纠正与外文名字段拼接，不改动底层变量键与立绘映射；保留 `v1.1~v7.5.3` 全部手改与修复）。
 - `v7.5.3`（三端版本号统一为 `7.5.3`，对应角色卡《都市神豪之我爱装逼·完整版 V7.5.3》）：将 `SHN_TONGREN_AGE` 中徐朵朵实际与外表年龄同步更新为 `8岁`（保留 `v1.1~v7.5.2` 全部手改与修复）。
 - `v7.5.2`（三端版本号统一为 `7.5.2`，对应角色卡《都市神豪之我爱装逼·完整版 V7.5.2》）：彻底移除状态栏 `contraceptionProfileRows` 中的 `>= 18` 岁展示拦截与 `shnResolveAgePair` 中的 `Math.max(18, ...)` 外表年龄下限锁定，100% 保留 `v1.1~v1.6` 全部修复与功能。
