@@ -8,7 +8,7 @@
 - `regex/01-状态栏美化（亮）-云端链路版.component.json`：可直接导入 SillyTavern 的云端加载正则组件（内置 `gcore` + `testingcf` 双 CDN 自动容灾）
 - `renders/`：全量 26 套状态栏主题美化效果渲染产物（含总览网页 `renders/index.html` 与 4 张高清实渲 PNG）
 
-## 全量渲染效果预览（26 套皮肤 · 基于 `v7.7.4`）
+## 全量渲染效果预览（26 套皮肤 · 基于 `v7.7.5`）
 
 - 完整 26 套皮肤交互预览网页：[renders/index.html](./renders/index.html)
 - 现代都市原版双皮肤（4.0 杂志浅色 ↔ 经典暗金）：![现代都市双皮肤](./renders/01-modern-dual-themes.png)
@@ -21,14 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.4/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.4/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.5/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.5/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.4'` 为新版本号（如 `v7.7.5`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.5'` 为新版本号（如 `v7.7.6`）即可。
 
 ## 版本历史
 
+- `v7.7.5`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.5》）：全 12 非现代世界观「极致沉浸」状态栏文字全量动态适配（`RX4_TERMS_MAP` 13 界 × 40 项术语词典，覆盖顶部财富卡/返现积分/时间环境位置、双龄胶囊如 `骨龄/驻颜貌` 与 `生体龄/拟态龄`、好感堕落颜值胶囊、界线三标签、心理防线/衣着/身体反应/世界三区块/资产/商城/调教室全部显示文案，底层 MVU 变量键 0 改动，`modern` 100% 原样）。
 - `v7.7.4`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.4》）：重绘非现代 12 界人物卡「初识好感 / 堕落 / 颜值」语义分色高对比数值胶囊（彻底解决 `.shn-chip b` 白底白字隐身）、重绘「实际年龄 / 外表年龄」双龄胶囊（男女角浅/暗全高对比）并补齐详情展开区 `.shn-line-att` / `.shn-lust-list` / `.tag-pink` 浅色对比；`modern` 保持 100% 原样。
 - `v7.7.3`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.2》）：一界一色语义 Token ＋ 10 Tab 全模块清透实底大扫除。稳压 JS 动态注入的 Style #3（天下风闻 `.tw-*`）、Style #4（名望 `.kdn-reputation`）、Style #5/#6（门阀产业 `#render-assets`/`.ec-*`）与 42 处内联硬编码色，彻底根治非现代浅色下的黑死块按钮、浅底白/黄隐身字与脏灰半透底板，补齐个人档案/任务/名录/朝野名望/调教室/弹窗全部高对比实底，`modern` 保持 100% 原样。
 - `v7.7.2`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.1》）：① 对全部 12 个非现代世界观（亮/暗双色温）完成护眼舒适色彩精调（消除赛博/复古荧光刺眼、无限流纯黑纯白眩光、四套暖纸撞色泥黄与浅色重黑阴影）；② 补齐全部完整版专属模块（10 格横滑导航、境界页与弹窗、界线与反感、双龄胶囊、名器与体质、姿势库抽屉、调教室、系统商城折叠目录、财富风险条与底部切皮条）在 12 非现代世界观亮/暗色温下的全量适配；`modern` 保持 4.0 杂志/暗金 100% 原样。
