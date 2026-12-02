@@ -21,15 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.16/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.16/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.17/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.17/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.16'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.17'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
 
-- `v7.7.16`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.18》）：根治状态栏「名器与体质」偶发只显示名称无描述的问题（保留 `v1.1~v7.7.15` 全部功能与手改）——① 新增 `shnFindMingqiApi()` 向上遍历 6 层宿主窗口；② 新增 ``shn-mingqi-ready`` 就绪广播监听（`pagehide` 统一释放），小手机异步加载晚于状态栏首帧时自动补全描写；③ 兼容非标分隔符/对象格式词条并补齐未命中兜底提示。
+- `v7.7.17`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.18》）：根治状态栏「名器与体质」偶发只显示名称无描述的问题（保留 `v1.1~v7.7.15` 全部功能与手改）——① 新增 `shnFindMingqiApi()` 向上遍历 6 层宿主窗口；② 新增 ``shn-mingqi-ready`` 就绪广播监听（`pagehide` 统一释放），小手机异步加载晚于状态栏首帧时自动补全描写；③ 兼容非标分隔符/对象格式词条并补齐未命中兜底提示。
 
 - `v7.7.15`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.16》）：自查修复 3 项隐患（保留 `v1.1~v7.7.14` 全部功能与手改）——① `shnAiPrompt` 从双年龄字段优先提取纯净外表视觉年龄输出 `NN years old`（不再夹带中文与双龄冲突）；② 任务结算弹窗与回执弹窗对 `taskName` 补齐 `escHtml` 转义；③ `shnMingqiStatusPanel` 补齐 `rec` 空值安全守卫。
 
