@@ -6,6 +6,15 @@
 
 - `statusbar/index.html`：状态栏美化（亮）完整 HTML/CSS/JS 源码（顶部第一行显式标注当前版本号）
 - `regex/01-状态栏美化（亮）-云端链路版.component.json`：可直接导入 SillyTavern 的云端加载正则组件（内置 `gcore` + `testingcf` 双 CDN 自动容灾）
+- `renders/`：全量 26 套状态栏主题美化效果渲染产物（含总览网页 `renders/index.html` 与 4 张高清实渲 PNG）
+
+## 全量渲染效果预览（26 套皮肤 · 基于 `v7.7.3`）
+
+- 完整 26 套皮肤交互预览网页：[renders/index.html](./renders/index.html)
+- 现代都市原版双皮肤（4.0 杂志浅色 ↔ 经典暗金）：![现代都市双皮肤](./renders/01-modern-dual-themes.png)
+- 12 大非现代世界观 · 浅色清透实底全览：![12非现代浅色](./renders/02-nonmodern-12-light.png)
+- 12 大非现代世界观 · 暗色护眼高对比全览：![12非现代暗色](./renders/03-nonmodern-12-dark.png)
+- 代表世界观完整模块（在场 / 资产 / 世界 / 风险条 / 底部开关）全览：![代表世界观完整模块](./renders/04-full-modules-showcase.png)
 
 ## 使用方式（手动改版本号更新）
 
