@@ -8,7 +8,7 @@
 - `regex/01-状态栏美化（亮）-云端链路版.component.json`：可直接导入 SillyTavern 的云端加载正则组件（内置 `gcore` + `testingcf` 双 CDN 自动容灾）
 - `renders/`：全量 26 套状态栏主题美化效果渲染产物（含总览网页 `renders/index.html` 与 4 张高清实渲 PNG）
 
-## 全量渲染效果预览（26 套皮肤 · 基于 `v7.7.9`）
+## 全量渲染效果预览（26 套皮肤 · 基于 `v7.7.10`）
 
 - 完整 26 套皮肤交互预览网页：[renders/index.html](./renders/index.html)
 - 现代都市原版双皮肤（4.0 杂志浅色 ↔ 经典暗金）：![现代都市双皮肤](./renders/01-modern-dual-themes.png)
@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.9/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.9/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.10/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.10/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.9'` 为新版本号（如 `v7.7.10`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.10'` 为新版本号（如 `v7.7.11`）即可。
 
 ## 版本历史
+
+- `v7.7.10`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.9》）：`shnIsTongrenEnabled()` 收口为仅在 `modern`（现实平行都市）与 `huaguo`（架空华国）允许启用同人，其余 11 个世界观自动跳过 53 人原著静态双龄表，完整保留 `v7.7.9` 全部特性。
 
 - `v7.7.9`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.8》）：4 界写实/蒸汽（`modern`/`retro`/`ancient`/`steampunk`）彻底移除古武并自动隐藏境界页签与徽章；`huaguo` 保留原版古武；8 大超凡世界观（`xiuxian`/`fantasy`/`cyberpunk`/`kaidan`/`wasteland`/`interstellar`/`infinite`/`academy`）实装全套专属 0–26 力量体系（27 阶名称、5 大境、能量核心、3 种修炼方式、4 档消耗品、突破与结算指令全特化，保留 `v7.7.8` 零闪屏与全部历史改动）。
 
