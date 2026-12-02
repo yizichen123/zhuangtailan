@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.17/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.17/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.18/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.18/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.17'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.18'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
+
+- `v7.7.18`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.19》）：适配 `shenhaojiaoben@v7.7.18` 修复 8 大超凡境界（如魔法与斗气「魔导位阶」）被静默关闭的问题（保留 `v1.1~v7.7.17` 全部功能与手改）——① `onWvChanged` 同时监听 `shn-agent-ready` 并在切界/延迟挂桥后强制重绘境界页签与个人档案徽章；② `shnApplyWorldviewStageDom()` 更新多世界观标签名时保留 `.realm-tab-dot` 节点；③ `shnReadOpeningSwitches()` 校对返回的世界舞台，防止旧/异常 fallback 误关当前超凡境界；④ `initSwipeNav()` 增加 `pointercancel`/`blur` 复位，防止拖出窗口后吞掉页签点击。
 
 - `v7.7.17`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.18》）：根治状态栏「名器与体质」偶发只显示名称无描述的问题（保留 `v1.1~v7.7.15` 全部功能与手改）——① 新增 `shnFindMingqiApi()` 向上遍历 6 层宿主窗口；② 新增 ``shn-mingqi-ready`` 就绪广播监听（`pagehide` 统一释放），小手机异步加载晚于状态栏首帧时自动补全描写；③ 兼容非标分隔符/对象格式词条并补齐未命中兜底提示。
 
