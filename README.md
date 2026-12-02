@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.14/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.14/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.15/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.15/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.14'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.15'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
+
+- `v7.7.15`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.16》）：自查修复 3 项隐患（保留 `v1.1~v7.7.14` 全部功能与手改）——① `shnAiPrompt` 从双年龄字段优先提取纯净外表视觉年龄输出 `NN years old`（不再夹带中文与双龄冲突）；② 任务结算弹窗与回执弹窗对 `taskName` 补齐 `escHtml` 转义；③ `shnMingqiStatusPanel` 补齐 `rec` 空值安全守卫。
 
 - `v7.7.14` / `v7.7.12`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.12》）：集成 V1.4.2 核心能力与 bug 修复（保持现代都市 100% 原样）——① 任务台新增「✦ 寻觅机缘」单轮引导弹窗（13 大世界观专属文案＋`--rx4-accent` 语义点缀色）；② 结算弹窗新增「继续推进后续支线（默认不强续）」可选项，勾选后精准写入 `/任务调度状态/待续接任务`，默认一事一毕不强续；③ 点击任务 `×` 删除后联动桥 `recordDismissedTask` 写入屏蔽锚点；④ 商城展示接入 `diffPrivPriceRx4`（困难 +30% / 极限 +60% / 休闲 0.8x）＋ `isStorePriceAlreadyMarkedUpRx4` 防二次加价；⑤ 宿主监听改用 `listenedWins` ＋ `pagehide` 统一销毁。
 
