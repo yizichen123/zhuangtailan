@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.19/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.19/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.20/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.20/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.19'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.20'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
+
+- `v7.7.20`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.22》）：彻底修复 4 个无境界世界观（`架空古朝`、`黄金千禧`、`蒸汽克系`、`现实都市`）及手动关闭境界时仍显示境界页签的 CSS 优先级覆写 Bug（`#shenhao-status-root .tab` 压死 `.tab.is-hidden`），清理 `RX4_EXTRA_TABS`/`RX4_TERMS_MAP` 残留的 `武学境界`/`江湖辈分`/`神秘位阶` 标签，并加固 `#tab-btn-realm` 首帧隐藏、`shnApplyWorldviewStageDom` 实时同步及 `getActiveWorldviewRx4` 解析 `opening.content` 兜底（保留 `v1.1~v7.7.19` 全部功能与手改）。
 
 - `v7.7.19`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.20》）：全链路金融体系 13 大世界观适配（保留 `v1.1~v7.7.18` 全部功能与手改）——① 升级内置 `ThomasEconomy` 为 13 界多阶梯本土通货引擎（现代 5 界保留 8 国法币，8 大异界自动切换为灵石/金币/官银/金镑/能源点/信用点/星币/奖励点等多阶梯通货）；② `#currency-select`、余额副行折算、资产交易报价币种与高光赏金解析同步全本土化；③ 补齐 `WV_EC_ASSET_LABELS_MAP` 13 界 9 大资产分类别名、异界资产归类词库与经营术语映射。
 
