@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.21/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.21/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.22/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.22/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.21'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.22'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
+
+- `v7.7.22`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.28》）：全链路修复柏宝绘（`ST-BaiBai-Image` API v1）生图适配（保留 `v1.1~v7.7.21` 全部功能与手改）——① `shnBaiBaiApi()` 支持向父级/顶层宿主窗口穿透查找 `STBaiBaiImage`（解决状态栏 iframe 拿不到接口的问题）；② 重排 `shnAiGenerate()`/`shnObjGenerate()` 检测顺序，将柏宝绘路由移到智绘姬前置体检之前，默认改为 `auto`（优先柏宝绘、失败自动回落智绘姬）；③ 调教室道具生图正式接入柏宝绘，补齐按 `error.code` 分流、`nai-diffusion-5` 与 `comfyui` 后端区别组装、回落免冷却自锁及 `shnAiSetBusy` 实时进度文案显示；④ 与小手机共享顶层 `shn_ai_channel` 通道偏好。
 
 - `v7.7.21`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.26》）：对齐喵拳 `V1.4.3` 状态栏体验升级（保留 `v1.1~v7.7.20` 全部功能与手改）——① 个人信息页新增 `birthdayInDays` / `birthdaySoonText` 生日临近（0~3 天）倒计时金框提醒（合并扫描在场与静默档案不重复）；② 任务页日程约定新增 `memoGroupLabel` 按日期（今天/明天/具体日期周几/时间待定/已结束）分组展示。
 
