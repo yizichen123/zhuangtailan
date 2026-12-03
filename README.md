@@ -21,15 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.23/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.23/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.24/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.24/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.23'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.24'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
 
-- `v7.7.23`（对应《万界神豪v1.1》）：新增「甄心甄意·衣柜」联动适配器（保留 `v1.1~v7.7.22` 全部功能与手改）——① `shnFindWardrobeApi()` 跨 6 层父窗口穿透探测 `__shnWardrobeApi`；② 女性角色详情页「当前衣着」旁仅在检测到衣柜时展示「👗 换衣柜穿搭」高对比胶囊按钮，点击即时抽换衣柜套装/混搭并刷新立绘 tag 与页面；③ 接入 `shn-wardrobe-ready` / `shn-wardrobe-updated` 事件并随 `pagehide` 统一释放。
+- `v7.7.24` / `v7.7.23`（对应《万界神豪v1.1》）：新增「甄心甄意·衣柜」联动适配器与独立切片守卫（保留 `v1.1~v7.7.22` 全部功能与手改）——① `shnFindWardrobeApi()` 跨 6 层父窗口穿透探测 `__shnWardrobeApi`；② 女性角色详情页「当前衣着」旁仅在检测到衣柜时展示「👗 换衣柜穿搭」高对比胶囊按钮（含 `typeof` 安全守卫兼容隔离渲染），点击即时抽换衣柜套装/混搭并刷新立绘 tag 与页面；③ 接入 `shn-wardrobe-ready` / `shn-wardrobe-updated` 事件并随 `pagehide` 统一释放。
 
 - `v7.7.22`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.28》）：全链路修复柏宝绘（`ST-BaiBai-Image` API v1）生图适配（保留 `v1.1~v7.7.21` 全部功能与手改）——① `shnBaiBaiApi()` 支持向父级/顶层宿主窗口穿透查找 `STBaiBaiImage`（解决状态栏 iframe 拿不到接口的问题）；② 重排 `shnAiGenerate()`/`shnObjGenerate()` 检测顺序，将柏宝绘路由移到智绘姬前置体检之前，默认改为 `auto`（优先柏宝绘、失败自动回落智绘姬）；③ 调教室道具生图正式接入柏宝绘，补齐按 `error.code` 分流、`nai-diffusion-5` 与 `comfyui` 后端区别组装、回落免冷却自锁及 `shnAiSetBusy` 实时进度文案显示；④ 与小手机共享顶层 `shn_ai_channel` 通道偏好。
 
