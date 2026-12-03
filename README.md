@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.20/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.20/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.21/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v7.7.21/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.20'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v7.7.21'` 为新版本号（如 `v7.7.15`）即可。
 
 ## 版本历史
+
+- `v7.7.21`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.26》）：对齐喵拳 `V1.4.3` 状态栏体验升级（保留 `v1.1~v7.7.20` 全部功能与手改）——① 个人信息页新增 `birthdayInDays` / `birthdaySoonText` 生日临近（0~3 天）倒计时金框提醒（合并扫描在场与静默档案不重复）；② 任务页日程约定新增 `memoGroupLabel` 按日期（今天/明天/具体日期周几/时间待定/已结束）分组展示。
 
 - `v7.7.20`（对应角色卡《都市神豪之我爱装逼·完整版 V7.7.22》）：彻底修复 4 个无境界世界观（`架空古朝`、`黄金千禧`、`蒸汽克系`、`现实都市`）及手动关闭境界时仍显示境界页签的 CSS 优先级覆写 Bug（`#shenhao-status-root .tab` 压死 `.tab.is-hidden`），清理 `RX4_EXTRA_TABS`/`RX4_TERMS_MAP` 残留的 `武学境界`/`江湖辈分`/`神秘位阶` 标签，并加固 `#tab-btn-realm` 首帧隐藏、`shnApplyWorldviewStageDom` 实时同步及 `getActiveWorldviewRx4` 解析 `opening.content` 兜底（保留 `v1.1~v7.7.19` 全部功能与手改）。
 
