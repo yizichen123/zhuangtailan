@@ -21,8 +21,8 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.2/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.2/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.3/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.3/statusbar/index.html
 ```
 
 发公告出新版本时，只需修改 `VERSION = 'v7.7.24'` 为新版本号（如 `v7.7.15`）即可。
