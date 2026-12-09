@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.23/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.23/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.42/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.42/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v7.7.24'` 为新版本号（如 `v7.7.15`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v1.7.42'` 为新版本号（如 `v1.7.42`）即可。
 
 ## 版本历史
+
+- `v1.7.42`（对应《万界神豪v1.7.42》）：彻底修复状态栏弹窗被底栏（`双马尾插件`/输入框）裁切且因父级背景滑锁导致滑不动的问题——① `shnGetVisibleFrameViewport()` 改为按 `#chat` 真实视窗与 `#form_sheld`/`#send_form`/`#top-bar` 安全上下界计算居中与最大高度；② 彻底解除普通弹窗（`#hud-modal`/`#confirm-modal`/`#realm-modal`/`#sw-bdsm-modal`）对父级 `#chat`/`body` 的 `overflow: hidden` 锁定与 `touch-action: none` 拦截（仅 `#shn-lightbox` 全屏看图保留全屏防穿透）；③ 升级 `#hud-modal` 为固定标题与 `×` 关闭键 + 正文区独立顺滑滚动（`flex` + `min-height: 0` + `pan-y`），内容动态变更时双帧 rAF 自动校准。
 
 - `v7.7.24` / `v7.7.23`（对应《万界神豪v1.1》）：新增「甄心甄意·衣柜」联动适配器与独立切片守卫（保留 `v1.1~v7.7.22` 全部功能与手改）——① `shnFindWardrobeApi()` 跨 6 层父窗口穿透探测 `__shnWardrobeApi`；② 女性角色详情页「当前衣着」旁仅在检测到衣柜时展示「👗 换衣柜穿搭」高对比胶囊按钮（含 `typeof` 安全守卫兼容隔离渲染），点击即时抽换衣柜套装/混搭并刷新立绘 tag 与页面；③ 接入 `shn-wardrobe-ready` / `shn-wardrobe-updated` 事件并随 `pagehide` 统一释放。
 
