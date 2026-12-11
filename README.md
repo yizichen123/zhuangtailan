@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.42/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.42/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.46/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.46/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v1.7.42'` 为新版本号（如 `v1.7.42`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v1.7.46'` 为新版本号（如 `v1.7.46`）即可。
 
 ## 版本历史
+
+- `v1.7.46`（对应《万界神豪v1.7.46》）：彻底修复全屏立绘放大页（`#shn-lightbox`）按钮偶发卡住无法互动的问题——① 为每个状态栏 iframe 注入唯一 `SHN_LB_OWNER_ID`，打开全屏立绘时若命中旧楼层留下的僵尸节点立即重建并重新绑定 `×` / 切档 / 生图通道 / 重绘与 `Escape` 监听；② 重绘按钮加 `try / catch / finally` 保护防异常永久置灰，`chanBtn` 独立类名与 `touch-action: manipulation`；③ `pagehide` 卸载旧楼层时自动清理自身弹窗并解除宿主滚锁。
 
 - `v1.7.42`（对应《万界神豪v1.7.42》）：彻底修复状态栏弹窗被底栏（`双马尾插件`/输入框）裁切且因父级背景滑锁导致滑不动的问题——① `shnGetVisibleFrameViewport()` 改为按 `#chat` 真实视窗与 `#form_sheld`/`#send_form`/`#top-bar` 安全上下界计算居中与最大高度；② 彻底解除普通弹窗（`#hud-modal`/`#confirm-modal`/`#realm-modal`/`#sw-bdsm-modal`）对父级 `#chat`/`body` 的 `overflow: hidden` 锁定与 `touch-action: none` 拦截（仅 `#shn-lightbox` 全屏看图保留全屏防穿透）；③ 升级 `#hud-modal` 为固定标题与 `×` 关闭键 + 正文区独立顺滑滚动（`flex` + `min-height: 0` + `pan-y`），内容动态变更时双帧 rAF 自动校准。
 
