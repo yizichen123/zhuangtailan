@@ -21,13 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.46/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.46/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.47/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.47/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v1.7.46'` 为新版本号（如 `v1.7.46`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v1.7.47'` 为新版本号（如 `v1.7.47`）即可。
 
 ## 版本历史
+
+- `v1.7.47`（对应《万界神豪v1.7.47》）：全面补齐斗罗魂环详细介绍——① `dlNormSkillMap` / `dlNormRings` 兼容中英文别名及单环平铺结构；② `dlShowRingModal` / `dlShowNpcRingModal` 新增环阶威压概况卡片，并完整展示每条魂技的「效果、异象、消耗」；对简写或缺失字段自动结合环阶、年限、来源与武魂属性生成清晰参考说明。
 
 - `v1.7.46`（对应《万界神豪v1.7.46》）：彻底修复全屏立绘放大页（`#shn-lightbox`）按钮偶发卡住无法互动的问题——① 为每个状态栏 iframe 注入唯一 `SHN_LB_OWNER_ID`，打开全屏立绘时若命中旧楼层留下的僵尸节点立即重建并重新绑定 `×` / 切档 / 生图通道 / 重绘与 `Escape` 监听；② 重绘按钮加 `try / catch / finally` 保护防异常永久置灰，`chanBtn` 独立类名与 `touch-action: manipulation`；③ `pagehide` 卸载旧楼层时自动清理自身弹窗并解除宿主滚锁。
 
