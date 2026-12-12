@@ -21,15 +21,15 @@
 在 SillyTavern 正则 `状态栏美化（亮）` 中使用 `regex/01-状态栏美化（亮）-云端链路版.component.json`（或直接修改脚本内第一行 `VERSION`）：
 
 ```text
-https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.48/statusbar/index.html
-https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.48/statusbar/index.html
+https://gcore.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.49/statusbar/index.html
+https://testingcf.jsdelivr.net/gh/yizichen123/zhuangtailan@v1.7.49/statusbar/index.html
 ```
 
-发公告出新版本时，只需修改 `VERSION = 'v1.7.48'` 为新版本号（如 `v1.7.48`）即可。
+发公告出新版本时，只需修改 `VERSION = 'v1.7.49'` 为新版本号（如 `v1.7.49`）即可。
 
 ## 版本历史
 
-- `v1.7.48`（对应《万界神豪v1.7.48》）：同步新增常驻商品「造化易体令（随机特殊体质）」，并监听 `shn-mingqi-ready` / `shn-mingqi-updated` 事件在正文修改或商城转换体质后秒级刷新状态栏显示。
+- `v1.7.49`（对应《万界神豪v1.7.49》）：同步新增常驻商品「造化易体令（随机特殊体质）」，并监听 `shn-mingqi-ready` / `shn-mingqi-updated` 事件在正文修改或商城转换体质后秒级刷新状态栏显示。
 
 - `v1.7.47`（对应《万界神豪v1.7.47》）：全面补齐斗罗魂环详细介绍——① `dlNormSkillMap` / `dlNormRings` 兼容中英文别名及单环平铺结构；② `dlShowRingModal` / `dlShowNpcRingModal` 新增环阶威压概况卡片，并完整展示每条魂技的「效果、异象、消耗」；对简写或缺失字段自动结合环阶、年限、来源与武魂属性生成清晰参考说明。
 
