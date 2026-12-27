@@ -1302,6 +1302,53 @@ body { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSys
 }
 .shn-wb-pack-btn:hover { background: rgba(212, 175, 55, 0.30); }
 .shn-wb-pack-btn:disabled { opacity: 0.55; cursor: wait; }
+.shn-cloud-gate {
+  margin: 0 0 12px; padding: 12px 13px; border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 12px; line-height: 1.55;
+}
+.shn-cloud-gate[data-state="ready"] {
+  border-color: rgba(52, 211, 153, 0.52);
+  background: rgba(16, 185, 129, 0.10);
+}
+.shn-cloud-gate[data-state="blocked"] {
+  border-color: rgba(248, 113, 113, 0.62);
+  background: rgba(239, 68, 68, 0.10);
+}
+.shn-cloud-gate-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+}
+.shn-cloud-gate-title { font-weight: 800; font-size: 12.5px; }
+.shn-cloud-gate-badge {
+  font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(212, 175, 55, 0.16);
+}
+.shn-cloud-gate[data-state="ready"] .shn-cloud-gate-badge {
+  border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.20); color: #34d399;
+}
+.op-shell[data-wv-tone="light"] .shn-cloud-gate[data-state="ready"] .shn-cloud-gate-badge { color: #047857; }
+.shn-cloud-gate[data-state="blocked"] .shn-cloud-gate-badge {
+  border-color: rgba(248, 113, 113, 0.68); background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+}
+.op-shell[data-wv-tone="light"] .shn-cloud-gate[data-state="blocked"] .shn-cloud-gate-badge { color: #b91c1c; }
+.shn-cloud-gate-list {
+  display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; opacity: 0.94;
+}
+.shn-cloud-gate-row { display: flex; align-items: flex-start; gap: 6px; word-break: break-word; }
+.shn-cloud-gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.shn-cloud-gate-btn-primary {
+  appearance: none; border: 1px solid rgba(212, 175, 55, 0.85);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.30), rgba(212, 175, 55, 0.14));
+  color: inherit; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800;
+  cursor: pointer; touch-action: manipulation;
+}
+.shn-cloud-gate-btn-primary:hover:not(:disabled) { background: rgba(212, 175, 55, 0.40); }
+.shn-cloud-gate-btn-primary:disabled { opacity: 0.55; cursor: wait; }
+.submit-btn[data-gate-locked="1"] {
+  opacity: 0.52 !important; cursor: not-allowed !important; filter: grayscale(0.45);
+}
 
 </style>
 </head>
@@ -2322,7 +2369,10 @@ $(function() {
         $('#setup-wv-name').text(st.name);
         $('#setup-wv-rate').text(st.rateHint);
         $('#setup-wv-emblem').html(EMBLEM_SVGS[st.emblem] || '');
-        $('#btn-submit').text(wvStage === 'fantasy' ? '盖下火漆印 · 确认降临' : (wvStage === 'ancient' ? '用印启奏 · 确认降临' : (wvStage === 'neolithic' ? '燃起薪火 · 确认降临' : (wvStage === 'douluo' ? '觉醒武魂 · 确认降临' : '确认降临'))));
+        var _stageCtaText = wvStage === 'fantasy' ? '盖下火漆印 · 确认降临' : (wvStage === 'ancient' ? '用印启奏 · 确认降临' : (wvStage === 'neolithic' ? '燃起薪火 · 确认降临' : (wvStage === 'douluo' ? '觉醒武魂 · 确认降临' : '确认降临')));
+        $('#btn-submit').attr('data-cta-text', _stageCtaText);
+        if (typeof window.__shnApplyDescentGateBtnUi === 'function') window.__shnApplyDescentGateBtnUi();
+        else $('#btn-submit').text(_stageCtaText);
         if (autoLinkRaces) {
             var nextAuto = computeWvAutoRaces(wvStage, wvRules);
             linkRacesDiff(prevAuto, nextAuto);
@@ -2339,6 +2389,7 @@ $(function() {
         if (typeof rx6SyncCurrencyUi === 'function') rx6SyncCurrencyUi(wvStage);
         moduleSwitchesSync();
         if (typeof setWizPage === 'function') setWizPage(wizPage, true);
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
         if (!skipBridgeSync) pushSetupToBridge(true);
     }
 
@@ -4026,7 +4077,10 @@ $(function() {
       $('#wiz-eyebrow').text(tm.eyebrow);
       $('#wiz-sub').text(tm.subtitle);
       $('#wizHeroArt').html(tm.artSvg || '');
-      $('#btn-submit').text(tm.cta || '确认降临');
+      var _wizCtaText = tm.cta || '确认降临';
+      $('#btn-submit').attr('data-cta-text', _wizCtaText);
+      if (typeof window.__shnApplyDescentGateBtnUi === 'function') window.__shnApplyDescentGateBtnUi();
+      else $('#btn-submit').text(_wizCtaText);
 
       var $stepper = $('#wizStepper');
       if ($stepper.length) {
@@ -4075,7 +4129,10 @@ $(function() {
       $('.wiz-page').removeClass('is-active');
       $('.wiz-page[data-wiz-page="' + wizPage + '"]').addClass('is-active');
       wizSyncHeroAndStepper();
-      if (wizPage === 5 || wizMode === 'all') renderWizReview();
+      if (wizPage === 5 || wizMode === 'all') {
+        renderWizReview();
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
+      }
       if (!skipScroll) {
         try {
           var shell = document.getElementById('setupShell');
@@ -4217,7 +4274,10 @@ $(function() {
         }
     });
     $('#setupShell').on('input.wiz change.wiz', 'input, select, textarea', function () {
-        if (wizPage === 5 || wizMode === 'all') renderWizReview();
+        if (wizPage === 5 || wizMode === 'all') {
+        renderWizReview();
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
+      }
     });
 
     // ── Dynamic Preset Selects（选完自动归位且立即失焦消除任何残留高亮） ──
@@ -4379,6 +4439,7 @@ $(function() {
             raceSel = computeWvAutoRaces(wvStage, wvRules);
         }
         syncRaceChipsDom();
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
         pushSetupToBridge(true);
     });
     $('#start-race-head').on('click', function() {
@@ -4394,10 +4455,12 @@ $(function() {
         if (at >= 0) { raceSel.splice(at, 1); $(this).attr('data-on', '0'); }
         else { raceSel.push(rid); $(this).attr('data-on', '1'); }
         applyRaceSummary();
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
         pushSetupToBridge(true);
     });
     $('#start-host-race').on('change', function() {
         if (!raceEnabled) { $(this).val('human'); return; }
+        if (typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
         pushSetupToBridge(true);
     });
 
@@ -4543,13 +4606,14 @@ $(function() {
             try { var rawAll = th.getWorldbookNames && th.getWorldbookNames(); if (Array.isArray(rawAll)) all = rawAll; } catch (e) {}
             try { var b = th.getCharWorldbookNames && th.getCharWorldbookNames('current'); if (b && b.primary && (!all.length || all.indexOf(b.primary) >= 0)) return b.primary; } catch (e) {}
             if (all.length) {
-                for (var i0 = 0; i0 < all.length; i0++) { if (all[i0] === '万界神豪v1.8.11') return all[i0]; }
+                for (var i0 = 0; i0 < all.length; i0++) { if (all[i0] === '万界神豪v1.8.12') return all[i0]; }
+                for (var i1 = 0; i1 < all.length; i1++) { if (/^万界神豪/i.test(String(all[i1]))) return all[i1]; }
                 for (var j = 0; j < all.length; j++) { if (/^都市神[豪壕]之我爱装逼/i.test(String(all[j]))) return all[j]; }
                 for (var k = 0; k < all.length; k++) { if (/都市神/.test(String(all[k]))) return all[k]; }
             }
         }
         try { if (typeof getCurrentCharPrimaryWorldbookName === 'function') { var n1 = getCurrentCharPrimaryWorldbookName(); if (n1 && (!all.length || all.indexOf(n1) >= 0)) return n1; } } catch (e) {}
-        return '万界神豪v1.8.11';
+        return '万界神豪v1.8.12';
     };
     var SHNJ_isShnj = function(e) {
         if (!e) return false;
@@ -4587,33 +4651,136 @@ $(function() {
         }
     }
 
-    // === v1.8.11 按需云端扩展世界书热写入（超轻卡核心机制：斗罗130条 / 同人54条 / 异界族裔31条按需拉取，0重复不覆盖自定义） ===
+    // === v1.8.12 降临前云端就绪硬保险（必须加载并回读核验当前世界观世界书条目 + 全部必需云端核心内容才可降临） ===
     var SHN_WB_PACK_VERSION = 'v1.8.11';
     var SHN_WB_PACK_MIRRORS = [
         'https://gcore.jsdelivr.net/gh/yizichen123/shenhaojiaoben@' + SHN_WB_PACK_VERSION + '/worldbooks/',
         'https://testingcf.jsdelivr.net/gh/yizichen123/shenhaojiaoben@' + SHN_WB_PACK_VERSION + '/worldbooks/'
     ];
-    var _shnWbPackCache = {};
-    async function shnFetchWbPack(packName) {
-        if (_shnWbPackCache[packName]) return _shnWbPackCache[packName];
-        var cacheKey = 'shn-wb-pack-' + SHN_WB_PACK_VERSION + '-' + packName;
+    var SHN_WB_PACK_META = {
+        douluo: { label: '斗罗大陆扩展世界书', expectedCount: 130, anchors: ['斗罗 · NPC修炼与魂兽MVU更新规则（在场斗罗配置）', '斗罗 · 修炼体系（原装1~100级公式与独立时间戳）'] },
+        fanfic: { label: '同人角色扩展世界书', expectedCount: 54, anchors: ['[同人] 冷清秋', '[同人] 华雪凝'] },
+        races:  { label: '异界族裔扩展世界书', expectedCount: 31, anchors: ['族裔共居总则', '族裔 · 呈现引擎'] }
+    };
+    var SHN_STAGE_WB_NAME = {
+        modern: '现实平行都市',
+        huaguo: '架空华国 · 门阀暗流',
+        xiuxian: '诸天灵汐 · 修仙百态',
+        cyberpunk: '霓虹义体 · 赛博巨企',
+        kaidan: '里界回响 · 都市怪谈',
+        wasteland: '红月余烬 · 末世废土',
+        fantasy: '魔导王国 · 剑与魔法',
+        retro: '黄金千禧 · 复古风华',
+        steampunk: '维多利亚 · 蒸汽克系',
+        interstellar: '星际帝国 · 机甲星海',
+        infinite: '无限轮回 · 主神试炼',
+        ancient: '架空古朝 · 皇权江湖',
+        neolithic: '文明初曙 · 史前部落',
+        academy: '青春学园 · 异能学院',
+        douluo: '斗罗大陆 · 武魂纪元'
+    };
+    var SHN_STAGE_REALM_WB = {
+        xiuxian: '境界体系 · 诸天修仙',
+        fantasy: '境界体系 · 剑与魔法',
+        cyberpunk: '境界体系 · 赛博巨企',
+        kaidan: '境界体系 · 都市怪谈',
+        wasteland: '境界体系 · 末世废土',
+        interstellar: '境界体系 · 星际机甲',
+        infinite: '境界体系 · 无限轮回',
+        academy: '境界体系 · 青春学园',
+        douluo: '境界体系 · 斗罗武魂'
+    };
+    var SHN_CLOUD_CORE_MODULES = [
+        { id: 'sc01_schema', name: '结构新 (MVU Schema)' },
+        { id: 'sc03_migration', name: '变量树迁移' },
+        { id: 'sc04_narrative', name: '叙事调度计数' },
+        { id: 'sc05_cycle', name: '生理周期调度' },
+        { id: 'sc06_affinity_clamp', name: '数值夹取' },
+        { id: 'sc07_reputation', name: '名望舆论调度' },
+        { id: 'sc08_phone', name: '小手机/平板' },
+        { id: 'sc09_media_library', name: '媒体库' },
+        { id: 'sc10_dialog_bubbles', name: '正文对话气泡' },
+        { id: 'sc11_world_runtime', name: '世界运行调度' },
+        { id: 'sc12_business', name: '经营调度' },
+        { id: 'sc13_delegation', name: '委派任务调度' },
+        { id: 'sc14_economy', name: '神豪经济' },
+        { id: 'sc15_card_widgets', name: '正文卡片美化' },
+        { id: 'sc16_scout_jailbreak', name: '星探破限增强' }
+    ];
+    function shnGetHostWin() {
+        var w = window;
         try {
-            if (typeof caches !== 'undefined') {
-                var c = await caches.open('shn-worldbooks-' + SHN_WB_PACK_VERSION);
-                var hit = await c.match(cacheKey);
-                if (hit && hit.ok) {
-                    var parsedHit = await hit.json();
-                    _shnWbPackCache[packName] = parsedHit;
-                    return parsedHit;
+            for (var i = 0; i < 8 && w.parent && w.parent !== w && w.parent.document; i++) w = w.parent;
+        } catch (_eHw) {}
+        return w;
+    }
+    function shnNormWbName(entry) {
+        return String((entry && (entry.name || entry.comment)) || '').replace(/\[mvu_(?:plot|update)\]\s*/gi, '').trim();
+    }
+    function shnGetRequiredCoreEntries(stage) {
+        var stKey = SHN_STAGE_WB_NAME[stage] ? stage : 'modern';
+        var stName = SHN_STAGE_WB_NAME[stKey];
+        var req = ['基础世界观', '变量更新规则', '变量输出格式', '世界观 · ' + stName, 'NPC生成 · ' + stName];
+        if (stKey !== 'modern') req.push('金融 · ' + stName);
+        if (SHN_STAGE_REALM_WB[stKey]) req.push(SHN_STAGE_REALM_WB[stKey]);
+        if (stKey === 'ancient') {
+            req.push('古朝 · 盛唐舆图与十五道风物', '古朝 · 盛唐官制品级、权力与俸禄', '古朝 · 官声清议与坊间流言', '古朝 · 宫闱恩宠与后宫生态');
+        } else if (stKey === 'neolithic') {
+            req.push('史前 · 大荒四域舆图与四季物候', '史前 · 盐贝粮玉价锚与大集物价', '史前 · 母系氏族礼俗与对偶婚制');
+        }
+        return req;
+    }
+    function shnGetRequiredCloudModules(stage) {
+        var list = SHN_CLOUD_CORE_MODULES.slice();
+        if (stage === 'ancient') list.push({ id: 'sc17_ancient_atlas', name: '盛唐舆图与皇城后宫' });
+        if (stage === 'modern') list.push({ id: 'sc18_earth_map', name: '都市地图' });
+        return list;
+    }
+    function shnCollectCurrentGateSelection() {
+        var stage = (typeof wvStage === 'string' && STAGE_LIST[wvStage]) ? wvStage : 'modern';
+        var mods = (typeof moduleSwitchesRead === 'function') ? moduleSwitchesRead() : { 同人模式: String($('#start-tongren-mode').val() || '关闭') };
+        var rIds = raceEnabled ? raceSel.slice() : [];
+        var hRace = raceEnabled ? String($('#start-host-race').val() || 'human') : 'human';
+        if (raceEnabled && hRace !== 'human' && RACE_IDS.indexOf(hRace) >= 0 && rIds.indexOf(hRace) < 0) rIds.push(hRace);
+        var packs = [];
+        if (stage === 'douluo') packs.push('douluo');
+        if (mods && mods.同人模式 === '开启') packs.push('fanfic');
+        if (raceEnabled && rIds.length > 0) packs.push('races');
+        return { stage: stage, modules: mods, raceEnabled: raceEnabled, raceIds: rIds, neededPacks: packs };
+    }
+    var _shnWbPackCache = {};
+    async function shnFetchWbPack(packName, forceNetwork) {
+        var meta = SHN_WB_PACK_META[packName];
+        var minLen = meta ? meta.expectedCount : 1;
+        if (!forceNetwork && Array.isArray(_shnWbPackCache[packName]) && _shnWbPackCache[packName].length >= minLen) {
+            return _shnWbPackCache[packName];
+        }
+        var cacheKey = 'shn-wb-pack-' + SHN_WB_PACK_VERSION + '-' + packName;
+        if (!forceNetwork) {
+            try {
+                if (typeof caches !== 'undefined') {
+                    var c = await caches.open('shn-worldbooks-' + SHN_WB_PACK_VERSION);
+                    var hit = await c.match(cacheKey);
+                    if (hit && hit.ok) {
+                        var parsedHit = await hit.json();
+                        if (Array.isArray(parsedHit) && parsedHit.length >= minLen) {
+                            _shnWbPackCache[packName] = parsedHit;
+                            return parsedHit;
+                        }
+                    }
                 }
-            }
-        } catch (_eC) {}
+            } catch (_eC) {}
+        }
         var lastErr = null;
         for (var i = 0; i < SHN_WB_PACK_MIRRORS.length; i++) {
             try {
-                var res = await fetch(SHN_WB_PACK_MIRRORS[i] + packName + '.json', { mode: 'cors' });
+                var url = SHN_WB_PACK_MIRRORS[i] + packName + '.json' + (forceNetwork ? ('?r=' + Date.now()) : '');
+                var res = await fetch(url, { mode: 'cors', cache: forceNetwork ? 'reload' : 'default' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 var data = await res.json();
+                if (!Array.isArray(data) || data.length < minLen) {
+                    throw new Error('数据条数异常（实得 ' + (Array.isArray(data) ? data.length : 0) + '，应至少 ' + minLen + ' 条）');
+                }
                 _shnWbPackCache[packName] = data;
                 try {
                     if (typeof caches !== 'undefined') {
@@ -4672,30 +4839,81 @@ $(function() {
             }
         };
     }
-    async function shnEnsureCloudWorldbookPacks(packNames, onProgress) {
+    function shnCountPackInEntries(packName, existingList) {
+        var meta = SHN_WB_PACK_META[packName] || { label: packName, expectedCount: 1, anchors: [] };
+        var normSet = Object.create(null);
+        (existingList || []).forEach(function (e) {
+            var nm = shnNormWbName(e);
+            if (nm) normSet[nm] = true;
+        });
+        var cached = _shnWbPackCache[packName];
+        if (Array.isArray(cached) && cached.length >= meta.expectedCount) {
+            var missingExact = [];
+            cached.forEach(function (raw) {
+                var nm = shnNormWbName(raw);
+                if (nm && !normSet[nm]) missingExact.push(nm);
+            });
+            return {
+                name: packName,
+                label: meta.label,
+                expectedCount: cached.length,
+                presentCount: cached.length - missingExact.length,
+                missingNames: missingExact,
+                ok: missingExact.length === 0
+            };
+        }
+        var matched = 0;
+        Object.keys(normSet).forEach(function (nm) {
+            if (packName === 'douluo' && nm.indexOf('斗罗 · ') === 0) matched++;
+            else if (packName === 'fanfic' && nm.indexOf('[同人] ') === 0) matched++;
+            else if (packName === 'races' && /^(?:族裔共居总则|族裔社会志|族裔 · |族裔志 · )/.test(nm)) matched++;
+        });
+        var anchorsOk = (meta.anchors || []).every(function (a) { return !!normSet[a]; });
+        var ok = anchorsOk && matched >= meta.expectedCount;
+        return {
+            name: packName,
+            label: meta.label,
+            expectedCount: meta.expectedCount,
+            presentCount: Math.min(matched, meta.expectedCount),
+            missingNames: ok ? [] : [meta.label + '（当前 ' + matched + '/' + meta.expectedCount + ' 条）'],
+            ok: ok
+        };
+    }
+    async function shnEnsureCloudWorldbookPacks(packNames, onProgress, forceNetwork) {
         var unique = [];
         (packNames || []).forEach(function (n) { if (n && unique.indexOf(n) < 0) unique.push(n); });
-        if (!unique.length) return { added: 0, packs: [] };
+        if (!unique.length) return { added: 0, packs: [], verifiedCount: 0, totalExpected: 0 };
         var th = getSHNJ_TH();
-        if (!th || typeof th.updateWorldbookWith !== 'function') return { added: 0, packs: [] };
-        var wbName = SHNJ_bookName();
-        if (!wbName) return { added: 0, packs: [] };
-        var allRaw = [];
-        for (var i = 0; i < unique.length; i++) {
-            if (typeof onProgress === 'function') onProgress('正在按需加载云端扩展世界书：' + unique[i] + '（' + (i + 1) + '/' + unique.length + '）...');
-            var arr = await shnFetchWbPack(unique[i]);
-            if (Array.isArray(arr)) allRaw = allRaw.concat(arr);
+        if (!th || typeof th.updateWorldbookWith !== 'function' || typeof th.getWorldbook !== 'function') {
+            throw new Error('酒馆助手世界书读写接口未就绪，无法写入云端世界书');
         }
-        if (!allRaw.length) return { added: 0, packs: unique };
+        var wbName = SHNJ_bookName();
+        if (!wbName) throw new Error('未检测到当前角色绑定的主世界书');
+        var allRaw = [];
+        var expectedNames = [];
+        var expectedSeen = Object.create(null);
+        for (var i = 0; i < unique.length; i++) {
+            var pName = unique[i];
+            var pLabel = (SHN_WB_PACK_META[pName] && SHN_WB_PACK_META[pName].label) || pName;
+            if (typeof onProgress === 'function') onProgress('正在云端拉取「' + pLabel + '」（' + (i + 1) + '/' + unique.length + '）...');
+            var arr = await shnFetchWbPack(pName, forceNetwork);
+            if (!Array.isArray(arr) || !arr.length) throw new Error('云端世界书包为空：' + pLabel);
+            arr.forEach(function (raw) {
+                allRaw.push(raw);
+                var nm = shnNormWbName(raw);
+                if (nm && !expectedSeen[nm]) { expectedSeen[nm] = true; expectedNames.push(nm); }
+            });
+        }
         var addedCount = 0;
+        if (typeof onProgress === 'function') onProgress('正在写入当前世界书并执行回读核验...');
         await th.updateWorldbookWith(wbName, function (existing) {
-            var list = Array.isArray(existing) ? existing : [];
+            var list = Array.isArray(existing) ? existing.slice() : [];
             var byName = Object.create(null);
             var byUid = Object.create(null);
             var maxUid = 1500;
             list.forEach(function (e) {
                 if (!e) return;
-                var nm = String(e.name || e.comment || '').trim();
+                var nm = shnNormWbName(e);
                 if (nm) byName[nm] = true;
                 var u = Number(e.uid != null ? e.uid : e.id);
                 if (Number.isFinite(u)) {
@@ -4704,7 +4922,7 @@ $(function() {
                 }
             });
             allRaw.forEach(function (raw) {
-                var nm = String(raw.comment || '').trim();
+                var nm = shnNormWbName(raw);
                 if (nm && byName[nm]) return;
                 var entry = shnToTavernWbEntry(raw);
                 if (byUid[entry.uid]) entry.uid = ++maxUid;
@@ -4715,26 +4933,336 @@ $(function() {
             });
             return list;
         });
-        return { added: addedCount, packs: unique };
+        // 强制回读当前世界书，逐条核验 100% 落盘就位
+        var afterList = SHNJ_list(await th.getWorldbook(wbName));
+        var afterSet = Object.create(null);
+        afterList.forEach(function (e) {
+            var nm = shnNormWbName(e);
+            if (nm) afterSet[nm] = true;
+        });
+        var stillMissing = expectedNames.filter(function (nm) { return !afterSet[nm]; });
+        if (stillMissing.length > 0) {
+            throw new Error('世界书写入回读核验未通过，仍缺少 ' + stillMissing.length + ' 条（如：' + stillMissing.slice(0, 3).join('、') + '）');
+        }
+        return { added: addedCount, packs: unique, verifiedCount: expectedNames.length, totalExpected: expectedNames.length };
     }
-    // 在确认降临区下方提供一键预装全部扩展世界书按钮
+    function shnCheckCloudModulesState(stage) {
+        var reqList = shnGetRequiredCloudModules(stage);
+        var hostWin = shnGetHostWin();
+        var reg = (hostWin && hostWin.__SHN_CLOUD_REGISTRY__ && typeof hostWin.__SHN_CLOUD_REGISTRY__ === 'object') ? hostWin.__SHN_CLOUD_REGISTRY__ : {};
+        var hasRegistry = Object.keys(reg).length > 0;
+        var ready = [], loading = [], failed = [], missing = [];
+        reqList.forEach(function (m) {
+            var item = reg[m.id];
+            if (item && item.status === 'ready') {
+                ready.push(m);
+                return;
+            }
+            if (item && item.status === 'loading') {
+                loading.push(m);
+                return;
+            }
+            if (item && item.status === 'failed') {
+                failed.push({ id: m.id, name: m.name, error: item.error || '加载失败', retry: item.retry });
+                return;
+            }
+            // 未注册时仅做辅助只读探测；有 registry 时说明脚本未启用或未运行，严格标为 missing
+            var probed = false;
+            if (!hasRegistry) {
+                try {
+                    if (m.id === 'sc08_phone' && SHNJ_agentBridge('saveOpening')) probed = true;
+                    else if (m.id === 'sc18_earth_map' && hostWin && hostWin.__SHN_EARTH_MAP__) probed = true;
+                    else if (m.id === 'sc17_ancient_atlas' && hostWin && (hostWin.__SHN_ANCIENT_ATLAS__ || hostWin.__KDN_ANCIENT_ATLAS__)) probed = true;
+                    else if (m.id === 'sc04_narrative' && hostWin && typeof hostWin.__shnPruneFloorVars === 'function') probed = true;
+                } catch (_ePr) {}
+            }
+            if (probed) ready.push(m);
+            else missing.push(m);
+        });
+        return {
+            ok: ready.length === reqList.length && loading.length === 0 && failed.length === 0 && missing.length === 0,
+            hasRegistry: hasRegistry,
+            totalCount: reqList.length,
+            readyCount: ready.length,
+            ready: ready,
+            loading: loading,
+            failed: failed,
+            missing: missing
+        };
+    }
+    async function shnEnsureCloudModulesReady(stage, onProgress) {
+        var st = shnCheckCloudModulesState(stage);
+        if (st.ok) return st;
+        if (st.failed.length > 0) {
+            if (typeof onProgress === 'function') onProgress('正在重试加载失败的云端脚本（' + st.failed.map(function (x) { return x.name; }).join('、') + '）...');
+            await Promise.all(st.failed.map(function (f) {
+                try { return typeof f.retry === 'function' ? Promise.resolve(f.retry()) : Promise.resolve(false); }
+                catch (_eR) { return Promise.resolve(false); }
+            }));
+            st = shnCheckCloudModulesState(stage);
+            if (st.ok) return st;
+        }
+        var deadline = Date.now() + 12000;
+        var regWaitDeadline = Date.now() + 3500;
+        while ((st.loading.length > 0 || (!st.hasRegistry && st.missing.length > 0 && Date.now() < regWaitDeadline)) && Date.now() < deadline) {
+            if (typeof onProgress === 'function') onProgress('等待云端核心脚本加载就绪（' + st.readyCount + '/' + st.totalCount + '）...');
+            await new Promise(function (resolve) { setTimeout(resolve, 160); });
+            st = shnCheckCloudModulesState(stage);
+            if (st.ok) return st;
+            if (st.failed.length > 0) break;
+        }
+        if (st.failed.length > 0) {
+            await Promise.all(st.failed.map(function (f) {
+                try { return typeof f.retry === 'function' ? Promise.resolve(f.retry()) : Promise.resolve(false); }
+                catch (_eR2) { return Promise.resolve(false); }
+            }));
+            st = shnCheckCloudModulesState(stage);
+        }
+        return st;
+    }
+    async function shnInspectWorldbookReadiness(sel) {
+        var th = getSHNJ_TH();
+        if (!th || typeof th.getWorldbook !== 'function' || typeof th.updateWorldbookWith !== 'function') {
+            return { ok: false, apiReady: false, wbName: '', coreOk: false, missingCore: [], packsStatus: [], missingPacks: sel.neededPacks.slice(), error: '酒馆助手世界书读写接口未就绪' };
+        }
+        var wbName = SHNJ_bookName();
+        if (!wbName) {
+            return { ok: false, apiReady: true, wbName: '', coreOk: false, missingCore: [], packsStatus: [], missingPacks: sel.neededPacks.slice(), error: '未检测到当前角色绑定的主世界书' };
+        }
+        var existingList = [];
+        try {
+            existingList = SHNJ_list(await th.getWorldbook(wbName));
+        } catch (err) {
+            return { ok: false, apiReady: true, wbName: wbName, coreOk: false, missingCore: [], packsStatus: [], missingPacks: sel.neededPacks.slice(), error: '读取世界书「' + wbName + '」失败：' + (err && err.message ? err.message : err) };
+        }
+        var normSet = Object.create(null);
+        existingList.forEach(function (e) {
+            var nm = shnNormWbName(e);
+            if (nm) normSet[nm] = true;
+        });
+        var reqCore = shnGetRequiredCoreEntries(sel.stage);
+        var missingCore = reqCore.filter(function (nm) { return !normSet[nm]; });
+        var packsStatus = sel.neededPacks.map(function (pName) { return shnCountPackInEntries(pName, existingList); });
+        var missingPacks = packsStatus.filter(function (ps) { return !ps.ok; }).map(function (ps) { return ps.name; });
+        var ok = missingCore.length === 0 && missingPacks.length === 0;
+        return {
+            ok: ok,
+            apiReady: true,
+            wbName: wbName,
+            totalInBook: existingList.length,
+            requiredCoreCount: reqCore.length,
+            coreOk: missingCore.length === 0,
+            missingCore: missingCore,
+            packsStatus: packsStatus,
+            missingPacks: missingPacks,
+            error: ''
+        };
+    }
+
+    var _shnGateState = { ready: false, checking: false, reasons: [], wbReport: null, modReport: null, stage: 'modern' };
+    var _shnGateSeq = 0;
+    function shnApplyDescentGateBtnUi() {
+        var btnEl = document.getElementById('btn-submit');
+        if (!btnEl) return;
+        if (openingSubmitting) return;
+        if (btnEl.getAttribute('data-submitted') === '1') return;
+        var normalText = btnEl.getAttribute('data-cta-text') || btnEl.textContent || '确认降临';
+        if (!btnEl.getAttribute('data-cta-text') && normalText.indexOf('🔒') !== 0 && normalText.indexOf('⏳') !== 0) {
+            btnEl.setAttribute('data-cta-text', normalText);
+        }
+        var baseText = btnEl.getAttribute('data-cta-text') || '确认降临';
+        if (_shnGateState.ready) {
+            btnEl.disabled = false;
+            btnEl.removeAttribute('data-gate-locked');
+            btnEl.textContent = baseText;
+            btnEl.title = '当前世界观世界书与云端内容已全部就绪，点击确认降临';
+        } else {
+            btnEl.disabled = true;
+            btnEl.setAttribute('data-gate-locked', '1');
+            btnEl.textContent = _shnGateState.checking ? '⏳ 正在核验并加载当前世界观内容...' : '🔒 请先加载当前世界观内容后再降临';
+            btnEl.title = _shnGateState.reasons.join('；') || '必须加载完当前世界观世界书条目与云端核心内容后才可降临';
+        }
+    }
+    window.__shnApplyDescentGateBtnUi = shnApplyDescentGateBtnUi;
+
+    function shnRenderGateBox(progressText) {
+        var box = document.getElementById('shn-cloud-gate-box');
+        if (!box) return;
+        var sel = shnCollectCurrentGateSelection();
+        var stObj = STAGE_LIST[sel.stage] || STAGE_LIST.modern;
+        var badgeEl = document.getElementById('shn-gate-badge');
+        var wbRowEl = document.getElementById('shn-gate-row-wb');
+        var modRowEl = document.getElementById('shn-gate-row-mod');
+        var btnLoad = document.getElementById('btn-shn-gate-load');
+        var stateAttr = _shnGateState.ready ? 'ready' : (_shnGateState.checking ? 'pending' : 'blocked');
+        box.setAttribute('data-state', stateAttr);
+        if (badgeEl) {
+            badgeEl.textContent = _shnGateState.ready
+                ? '✅ 已全部就绪 · 可降临'
+                : (progressText || (_shnGateState.checking ? '⏳ 核验中...' : '🔒 未就绪 · 已锁定降临'));
+        }
+        if (wbRowEl) {
+            var wb = _shnGateState.wbReport;
+            if (!wb) {
+                wbRowEl.textContent = '📖 当前世界观世界书（' + stObj.shortName + '）：检测中...';
+            } else if (wb.error) {
+                wbRowEl.textContent = '❌ 当前世界观世界书（' + stObj.shortName + '）：' + wb.error;
+            } else {
+                var parts = ['核心 ' + (wb.requiredCoreCount - wb.missingCore.length) + '/' + wb.requiredCoreCount];
+                wb.packsStatus.forEach(function (ps) {
+                    parts.push(ps.label + ' ' + ps.presentCount + '/' + ps.expectedCount + (ps.ok ? ' ✔' : '（待加载）'));
+                });
+                if (!wb.packsStatus.length) parts.push('无需额外扩展包');
+                wbRowEl.textContent = (wb.ok ? '✅ ' : '⚠️ ') + '当前世界观世界书（' + stObj.shortName + '）：' + parts.join(' · ') + (wb.missingCore.length ? (' · 缺少核心：' + wb.missingCore.slice(0, 3).join('、')) : '');
+            }
+        }
+        if (modRowEl) {
+            var mod = _shnGateState.modReport;
+            if (!mod) {
+                modRowEl.textContent = '☁️ 其它云端内容（核心脚本与桥接）：检测中...';
+            } else if (mod.ok) {
+                modRowEl.textContent = '✅ 其它云端内容：' + mod.readyCount + '/' + mod.totalCount + ' 项全部就绪（含 MVU 结构新、小手机与当前世界观模块）';
+            } else {
+                var detail = [];
+                if (mod.loading.length) detail.push('加载中 ' + mod.loading.length + ' 项（' + mod.loading.slice(0, 3).map(function (x) { return x.name; }).join('、') + '）');
+                if (mod.failed.length) detail.push('失败 ' + mod.failed.length + ' 项（' + mod.failed.slice(0, 3).map(function (x) { return x.name; }).join('、') + '）');
+                if (mod.missing.length) detail.push('未就绪 ' + mod.missing.length + ' 项（' + mod.missing.slice(0, 3).map(function (x) { return x.name; }).join('、') + '）');
+                modRowEl.textContent = '⚠️ 其它云端内容（' + mod.readyCount + '/' + mod.totalCount + '）：' + detail.join('；');
+            }
+        }
+        if (btnLoad) {
+            btnLoad.disabled = _shnGateState.checking;
+            btnLoad.textContent = _shnGateState.checking
+                ? '⏳ 正在加载并核验...'
+                : (_shnGateState.ready ? '🔄 重新核验当前世界观内容' : '⚡ 加载当前世界观世界书与云端内容');
+        }
+        shnApplyDescentGateBtnUi();
+    }
+
+    async function shnRunPreDescentGate(opts) {
+        opts = opts || {};
+        var allowAutoLoad = Boolean(opts.allowAutoLoad);
+        var forceNetwork = Boolean(opts.forceNetwork);
+        var onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+        var mySeq = ++_shnGateSeq;
+        var sel = shnCollectCurrentGateSelection();
+        _shnGateState.stage = sel.stage;
+        if (allowAutoLoad) {
+            _shnGateState.checking = true;
+            shnRenderGateBox('⏳ 正在加载并核验...');
+        }
+        var reasons = [];
+        var modReport = allowAutoLoad
+            ? await shnEnsureCloudModulesReady(sel.stage, function (m) {
+                if (onProgress) onProgress(m);
+                shnRenderGateBox(m);
+            })
+            : shnCheckCloudModulesState(sel.stage);
+
+        var wbReport = await shnInspectWorldbookReadiness(sel);
+        if (allowAutoLoad && wbReport.apiReady && !wbReport.error && wbReport.missingPacks.length > 0) {
+            try {
+                await shnEnsureCloudWorldbookPacks(wbReport.missingPacks, function (m) {
+                    if (onProgress) onProgress(m);
+                    shnRenderGateBox(m);
+                }, forceNetwork);
+                wbReport = await shnInspectWorldbookReadiness(sel);
+            } catch (wbErr) {
+                wbReport.ok = false;
+                wbReport.error = (wbErr && wbErr.message) ? wbErr.message : String(wbErr);
+            }
+        }
+
+        if (!wbReport.ok) {
+            if (wbReport.error) reasons.push(wbReport.error);
+            else {
+                if (wbReport.missingCore.length) reasons.push('缺少本世界观核心世界书：' + wbReport.missingCore.slice(0, 4).join('、'));
+                if (wbReport.missingPacks.length) {
+                    reasons.push('尚未加载并核验扩展世界书：' + wbReport.missingPacks.map(function (p) { return (SHN_WB_PACK_META[p] && SHN_WB_PACK_META[p].label) || p; }).join('、'));
+                }
+            }
+        }
+        if (!modReport.ok) {
+            var badMods = []
+                .concat(modReport.failed.map(function (x) { return x.name + '(失败)'; }))
+                .concat(modReport.loading.map(function (x) { return x.name + '(加载中)'; }))
+                .concat(modReport.missing.map(function (x) { return x.name + '(未就绪)'; }));
+            reasons.push('云端核心内容未全部就绪（' + modReport.readyCount + '/' + modReport.totalCount + '：' + badMods.slice(0, 4).join('、') + (badMods.length > 4 ? ' 等' : '') + '）');
+        }
+        var hasCreateMsg = !!SHNJ_api('createChatMessages');
+        var hasSlash = !!SHNJ_api('triggerSlash');
+        var hasPhoneBridge = !!SHNJ_agentBridge('saveOpening');
+        if (!hasCreateMsg || !hasSlash) reasons.push('酒馆助手消息接口未就绪');
+        if (!hasPhoneBridge) reasons.push('小手机/平板桥接未就绪');
+
+        var allOk = reasons.length === 0 && wbReport.ok && modReport.ok;
+        if (mySeq === _shnGateSeq) {
+            _shnGateState = {
+                ready: allOk,
+                checking: false,
+                reasons: reasons,
+                wbReport: wbReport,
+                modReport: modReport,
+                stage: sel.stage
+            };
+            shnRenderGateBox('');
+        }
+        return { ok: allOk, reasons: reasons, wbReport: wbReport, modReport: modReport, selection: sel };
+    }
+    window.__shnRunPreDescentGate = shnRunPreDescentGate;
+    window.__shnGetPreDescentGateState = function () { return _shnGateState; };
+
+    var _shnGateDebounce = 0;
+    function shnScheduleGateCheck() {
+        clearTimeout(_shnGateDebounce);
+        _shnGateDebounce = setTimeout(function () {
+            shnRunPreDescentGate({ allowAutoLoad: false }).catch(function () {});
+        }, 80);
+    }
+    window.__shnScheduleGateCheck = shnScheduleGateCheck;
+
+    // 在确认降临按钮正上方挂载「降临前云端就绪保险」面板，并在下方保留一键补全全部 215 条按钮
     try {
-        var subTipEl = document.getElementById('submit-status-tip');
-        if (subTipEl && subTipEl.parentNode && !document.getElementById('shn-wb-pack-bar')) {
-            var bar = document.createElement('div');
-            bar.id = 'shn-wb-pack-bar';
-            bar.className = 'shn-wb-pack-bar';
-            bar.innerHTML = '<span>⚡ <strong>超轻极速卡</strong>：斗罗/同人/异界族裔世界书（215条）已改按需云载，选对应开局自动写入。</span>' +
-                '<button type="button" class="shn-wb-pack-btn" id="btn-shn-preload-all-wb">📦 一键补全全部 215 条扩展世界书</button>';
-            subTipEl.parentNode.insertBefore(bar, subTipEl.nextSibling);
+        var submitGroupEl = document.querySelector('.submit-action-group');
+        if (submitGroupEl && submitGroupEl.parentNode && !document.getElementById('shn-cloud-gate-box')) {
+            var gateBox = document.createElement('div');
+            gateBox.id = 'shn-cloud-gate-box';
+            gateBox.className = 'shn-cloud-gate';
+            gateBox.setAttribute('data-state', 'pending');
+            gateBox.innerHTML =
+                '<div class="shn-cloud-gate-head">' +
+                  '<span class="shn-cloud-gate-title">🛡️ 降临前云端就绪保险（须加载完当前世界观世界书与云端内容）</span>' +
+                  '<span class="shn-cloud-gate-badge" id="shn-gate-badge">⏳ 检测中...</span>' +
+                '</div>' +
+                '<div class="shn-cloud-gate-list">' +
+                  '<div class="shn-cloud-gate-row" id="shn-gate-row-wb">📖 当前世界观世界书：检测中...</div>' +
+                  '<div class="shn-cloud-gate-row" id="shn-gate-row-mod">☁️ 其它云端内容：检测中...</div>' +
+                '</div>' +
+                '<div class="shn-cloud-gate-actions">' +
+                  '<button type="button" class="shn-cloud-gate-btn-primary" id="btn-shn-gate-load">⚡ 加载当前世界观世界书与云端内容</button>' +
+                  '<button type="button" class="shn-wb-pack-btn" id="btn-shn-preload-all-wb">📦 一键补全全部 215 条扩展世界书</button>' +
+                '</div>';
+            submitGroupEl.parentNode.insertBefore(gateBox, submitGroupEl);
+            var gateLoadBtn = document.getElementById('btn-shn-gate-load');
+            if (gateLoadBtn) {
+                gateLoadBtn.addEventListener('click', async function () {
+                    submitShowStatus('', false);
+                    var res = await shnRunPreDescentGate({ allowAutoLoad: true, forceNetwork: !_shnGateState.ready, onProgress: function (m) { submitShowStatus(m, false); } });
+                    if (res.ok) {
+                        submitShowStatus('✅ 当前世界观世界书与全部云端内容已加载并核验完毕，现在可以点击「确认降临」！', false);
+                    } else {
+                        submitShowStatus('❌ 降临前保险未通过：' + res.reasons.join('；'), true);
+                    }
+                });
+            }
             var preloadBtn = document.getElementById('btn-shn-preload-all-wb');
             if (preloadBtn) {
                 preloadBtn.addEventListener('click', async function () {
                     preloadBtn.disabled = true;
-                    var oldT = preloadBtn.textContent;
                     try {
                         var res = await shnEnsureCloudWorldbookPacks(['douluo', 'fanfic', 'races'], function (m) { preloadBtn.textContent = m; });
-                        preloadBtn.textContent = res.added > 0 ? ('✔ 已补全 ' + res.added + ' 条扩展世界书') : '✔ 全部扩展世界书已就位';
+                        preloadBtn.textContent = res.added > 0 ? ('✔ 已补全并核验 ' + res.added + ' 条扩展世界书') : '✔ 全部 215 条扩展世界书已核验就位';
+                        await shnRunPreDescentGate({ allowAutoLoad: false });
                     } catch (e) {
                         preloadBtn.textContent = '⚠ 拉取失败，点击重试';
                         preloadBtn.disabled = false;
@@ -4744,6 +5272,17 @@ $(function() {
             }
         }
     } catch (_eBar) {}
+
+    // 初始探测 + 云端脚本加载期间自动轮询解锁（最长 24 秒，全部就绪即自动解锁降临）
+    shnScheduleGateCheck();
+    (function startGateBootPoll() {
+        var ticks = 0;
+        var timer = setInterval(function () {
+            ticks++;
+            if (_shnGateState.ready || ticks > 16) { clearInterval(timer); return; }
+            if (!_shnGateState.checking) shnRunPreDescentGate({ allowAutoLoad: false }).catch(function () {});
+        }, 1500);
+    })();
 
     var openingSubmitting = false;
     $('#btn-submit').on('click', async function() {
@@ -4880,13 +5419,14 @@ $(function() {
             var _kaijuBody = sendText.replace(/^神豪规则:[^\n]*\n/m, '').replace(/^币种规则:[^\n]*\n/m, '');
             var kaijuContent = '<system_开局设定>\n说明: 本条目由开局页「确认降临」生成，是当前聊天的开局事实；不据此改写已发生剧情。\n' + _kaijuBody + '\n</system_开局设定>';
             if (!characterBridge || typeof characterBridge.saveOpening !== 'function') throw Error('小手机/平板桥未就绪，请重载开局页后重试');
-            var neededPacks = [];
-            if (wvStage === 'douluo') neededPacks.push('douluo');
-            if (selectedModules && selectedModules.同人模式 === '开启') neededPacks.push('fanfic');
-            if (raceEnabled && raceIds && raceIds.length > 0) neededPacks.push('races');
-            if (neededPacks.length) {
-                submitShowStatus('正在按需加载云端扩展世界书（' + neededPacks.join(' / ') + '）...', false);
-                await shnEnsureCloudWorldbookPacks(neededPacks, function (m) { submitShowStatus(m, false); });
+            // 降临前强制硬保险：必须加载并回读核验当前世界观全部世界书条目 + 全部必需云端核心内容，缺一不可！
+            submitShowStatus('正在执行降临前云端就绪硬保险核验...', false);
+            var preGate = await shnRunPreDescentGate({
+                allowAutoLoad: true,
+                onProgress: function (m) { submitShowStatus(m, false); }
+            });
+            if (!preGate || !preGate.ok) {
+                throw Error('降临保险未通过，已阻止降临：' + ((preGate && preGate.reasons && preGate.reasons.length) ? preGate.reasons.join('；') : '当前世界观世界书或云端内容未就绪，请先点击上方加载按钮重试'));
             }
             await characterBridge.saveOpening(shnjOn ? shnjPersona : 'off', kaijuContent);
             moduleSwitchesApply(selectedModules);
@@ -4918,7 +5458,12 @@ $(function() {
             if (!messageCreated) recoverHostUrge(openingErrorText);
         } finally {
             openingSubmitting = false;
-            btn.text(messageCreated ? '已确认降临' : oldText).prop('disabled', messageCreated);
+            if (messageCreated) {
+                btn.attr('data-submitted', '1').text('已确认降临').prop('disabled', true);
+            } else {
+                btn.text(btn.attr('data-cta-text') || oldText);
+                shnApplyDescentGateBtnUi();
+            }
             $('#start-shnj').prop('disabled', messageCreated);
             $('#start-relationship-rules, #start-encounter-rules').prop('disabled', messageCreated || gameplayOpeningCommitted);
             $('#start-guwu-mode, #start-logic-audit, #start-world-intro').prop('disabled', messageCreated || moduleSwitchesCommitted);
@@ -5788,6 +6333,7 @@ $(function () {
     if (el) el.addEventListener('change', function () {
       if (id === 'start-guwu-mode' || id === 'start-tongren-mode') el.dataset.userPicked = '1';
       moduleSwitchesSync();
+      if (id === 'start-tongren-mode' && typeof window.__shnScheduleGateCheck === 'function') window.__shnScheduleGateCheck();
     });
   });
   
